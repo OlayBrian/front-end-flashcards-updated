@@ -12,6 +12,9 @@ function App() {
   const [count, setCount] = useState(0);
 
   const nextCard = () => {
+    setGuess("");
+    setFeedback("");
+
     if (currentIndex === cards.length - 1) {
       setCurrentIndex(0);
     } else {
@@ -20,6 +23,8 @@ function App() {
   };
 
   const prevCard = () => {
+    setGuess("");
+    setFeedback("");
     if (currentIndex > 0) {
       setCurrentIndex(currentIndex - 1);
     }
@@ -96,8 +101,15 @@ function App() {
           />
         </div>
         <div className="button-container">
-          <button onClick={prevCard}>← Back</button>
-          <button onClick={nextCard}>Next →</button>
+          <button onClick={prevCard} disabled={currentIndex === 0}>
+            ← Back
+          </button>
+          <button
+            onClick={nextCard}
+            disabled={currentIndex === cards.length - 1}
+          >
+            Next →
+          </button>
           <button onClick={shuffleCards}>Shuffle</button>
         </div>
       </div>
