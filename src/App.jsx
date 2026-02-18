@@ -5,6 +5,8 @@ import flashcards from "./components/FlashcardsData.jsx";
 import InputBar from "./components/InputBar.jsx";
 
 function App() {
+  const [masteredCards, setMasteredCards] = useState([]);
+
   const [currentStreak, setCurrentStreak] = useState(0);
   const [highestStreak, setHighestStreak] = useState(0);
 
@@ -91,6 +93,26 @@ function App() {
     setGuess("");
     setFeedback("");
   };
+
+  const markAsMastered = () => {
+    const currentCard = cards[currentIndex];
+
+    //  Add the current card object to the mastered list
+    setMasteredCards([...masteredCards, currentCard]);
+
+    //  Remove the current card from the active deck
+    const newCards = cards.filter((_, index) => index !== currentIndex);
+    setCards(newCards);
+
+    //  Reset UI state for the next card
+    setGuess("");
+    setFeedback("");
+
+    //  Adjust the index so you don't go out of bounds
+    if (currentIndex >= newCards.length - 1) {
+      setCurrentIndex(0);
+    }
+  };
   return (
     <>
       <div className="background-image">
@@ -117,12 +139,19 @@ function App() {
         </div>
 
         <div className="card-grid">
-          <Card
-            title={cards[currentIndex].title}
-            content={cards[currentIndex].content}
-            color={cards[currentIndex].color}
-            image={cards[currentIndex].image}
-          />
+          {cards.length > 0 ? (
+            <Card
+              title={cards[currentIndex].title}
+              content={cards[currentIndex].content}
+              color={cards[currentIndex].color}
+              image={cards[currentIndex].image}
+            />
+          ) : (
+            <div className="win-message">
+              <h2>🎉 You've mastered all the cards!</h2>
+              <button onClick={() => setCards(flashcards)}>Restart Deck</button>
+            </div>
+          )}
         </div>
         <div className="input-bar">
           <InputBar
@@ -149,6 +178,13 @@ function App() {
             Next →
           </button>
           <button onClick={shuffleCards}>Shuffle</button>
+          <button
+            onClick={markAsMastered}
+            style={{ backgroundColor: "#28a745", color: "white" }}
+            disabled={cards.length === 0}
+          >
+            Check as Mastered ✅
+          </button>
         </div>
       </div>
     </>
