@@ -1,8 +1,8 @@
 import { useState } from "react";
-import "./App.jsx";
 import Card from "./components/Card.jsx";
 import background from "./assets/React-icon.svg.png";
 import flashcards from "./components/FlashcardsData.jsx";
+import InputBar from "./components/InputBar.jsx";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -19,6 +19,23 @@ function App() {
   const prevCard = () => {
     if (currentIndex > 0) {
       setCurrentIndex(currentIndex - 1);
+    }
+  };
+
+  const [feedback, setFeedback] = useState("");
+  const [guess, setGuess] = useState("");
+
+  const handleChange = (e) => {
+    setGuess(e.target.value);
+  };
+
+  const handleSubmit = () => {
+    if (
+      guess.toLowerCase() === flashcards[currentIndex].content.toLowerCase()
+    ) {
+      setFeedback("Correct");
+    } else {
+      setFeedback("Incorrect");
     }
   };
 
@@ -47,6 +64,20 @@ function App() {
             content={flashcards[currentIndex].content}
             color={flashcards[currentIndex].color}
             image={flashcards[currentIndex].image}
+          />
+        </div>
+        <div className="input-bar">
+          <InputBar
+            currentGuess={guess}
+            stateChange={handleChange}
+            onSubmit={handleSubmit}
+            inputClass={
+              feedback === "Correct"
+                ? "input-bar-correct"
+                : feedback
+                  ? "input-bar-incorrect"
+                  : ""
+            }
           />
         </div>
         <div className="button-container">

@@ -23,11 +23,12 @@
 }
 
 .card {
-  width: 300px;
-  height: 200px;
+  width: 400px;
+  height: 275px;
   perspective: 1000px; 
   cursor: pointer;
   background-color: transparent;
+  padding-bottom: 10px;
 }
 
 .card-inner {
@@ -59,7 +60,7 @@
   width: 100px;  
   height: 100px;     
   object-fit: contain; 
-  margin-bottom: 10px; 
+  margin-bottom: 1px; 
 }
 
 .card-front {
@@ -84,4 +85,21 @@
 
     background-color: black;
     color: white;
+}
+.input-bar-correct {
+  border:3px solid lightgreen;
+  transition: 1s, ease, border-color 1s, ease;
+}
+
+.input-bar-incorrect {
+  border:3px solid red;
+  transition: 1s, ease, border-color 1s, ease;
+
+}
+
+.submit-button {
+  width: auto;
+  height: auto;  
+  padding: 5px 10px; 
+  margin-left: 10px; 
 }
