@@ -101,5 +101,7 @@
   width: auto;
   height: auto;  
   padding: 5px 10px; 
-  margin-left: 10px; 
+  margin-left: 10px;
+  border-color: black;
+  border: solid;
 }

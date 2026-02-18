@@ -5,11 +5,14 @@ import flashcards from "./components/FlashcardsData.jsx";
 import InputBar from "./components/InputBar.jsx";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [cards, setCards] = useState(flashcards);
+
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const [count, setCount] = useState(0);
+
   const nextCard = () => {
-    if (currentIndex === flashcards.length - 1) {
+    if (currentIndex === cards.length - 1) {
       setCurrentIndex(0);
     } else {
       setCurrentIndex(currentIndex + 1);
@@ -30,15 +33,27 @@ function App() {
   };
 
   const handleSubmit = () => {
-    if (
-      guess.toLowerCase() === flashcards[currentIndex].content.toLowerCase()
-    ) {
+    if (guess.toLowerCase() === cards[currentIndex].content.toLowerCase()) {
       setFeedback("Correct");
     } else {
       setFeedback("Incorrect");
     }
   };
 
+  const shuffleCards = () => {
+    const shuffled = [...cards];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    setCards(shuffled);
+
+    setCurrentIndex(0);
+    setGuess("");
+    setFeedback("");
+  };
   return (
     <>
       <div className="background-image">
@@ -54,16 +69,16 @@ function App() {
         </div>
         <div className="total-card-count">
           <p>
-            Card {currentIndex + 1} of {flashcards.length}
+            Card {currentIndex + 1} of {cards.length}
           </p>
         </div>
 
         <div className="card-grid">
           <Card
-            title={flashcards[currentIndex].title}
-            content={flashcards[currentIndex].content}
-            color={flashcards[currentIndex].color}
-            image={flashcards[currentIndex].image}
+            title={cards[currentIndex].title}
+            content={cards[currentIndex].content}
+            color={cards[currentIndex].color}
+            image={cards[currentIndex].image}
           />
         </div>
         <div className="input-bar">
@@ -83,6 +98,7 @@ function App() {
         <div className="button-container">
           <button onClick={prevCard}>← Back</button>
           <button onClick={nextCard}>Next →</button>
+          <button onClick={shuffleCards}>Shuffle</button>
         </div>
       </div>
     </>
