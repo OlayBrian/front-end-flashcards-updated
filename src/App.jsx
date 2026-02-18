@@ -11,6 +11,9 @@ function App() {
 
   const [count, setCount] = useState(0);
 
+  const [feedback, setFeedback] = useState("");
+  const [guess, setGuess] = useState("");
+
   const nextCard = () => {
     setGuess("");
     setFeedback("");
@@ -30,15 +33,36 @@ function App() {
     }
   };
 
-  const [feedback, setFeedback] = useState("");
-  const [guess, setGuess] = useState("");
-
   const handleChange = (e) => {
     setGuess(e.target.value);
   };
 
   const handleSubmit = () => {
-    if (guess.toLowerCase() === cards[currentIndex].content.toLowerCase()) {
+    //  Clean the user's guess
+    const cleanGuess = guess.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+
+    //  Clean the Title (e.g., "HTML")
+    const cleanTitle = cards[currentIndex].title
+      .replace(/[^a-zA-Z0-9]/g, "")
+      .toLowerCase();
+
+    //  Clean the Content (e.g., "HyperText Markup Language")
+    const cleanContent = cards[currentIndex].content
+      .replace(/[^a-zA-Z0-9]/g, "")
+      .toLowerCase();
+
+    if (cleanGuess === "") {
+      setFeedback("Incorrect");
+      return;
+    }
+
+    //  Check if the guess matches the Title OR the Content
+    if (
+      cleanGuess === cleanTitle ||
+      cleanGuess === cleanContent ||
+      cleanTitle.includes(cleanGuess) ||
+      cleanContent.includes(cleanGuess)
+    ) {
       setFeedback("Correct");
     } else {
       setFeedback("Incorrect");
