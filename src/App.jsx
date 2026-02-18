@@ -5,6 +5,9 @@ import flashcards from "./components/FlashcardsData.jsx";
 import InputBar from "./components/InputBar.jsx";
 
 function App() {
+  const [currentStreak, setCurrentStreak] = useState(0);
+  const [highestStreak, setHighestStreak] = useState(0);
+
   const [cards, setCards] = useState(flashcards);
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -38,15 +41,10 @@ function App() {
   };
 
   const handleSubmit = () => {
-    //  Clean the user's guess
     const cleanGuess = guess.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-
-    //  Clean the Title (e.g., "HTML")
     const cleanTitle = cards[currentIndex].title
       .replace(/[^a-zA-Z0-9]/g, "")
       .toLowerCase();
-
-    //  Clean the Content (e.g., "HyperText Markup Language")
     const cleanContent = cards[currentIndex].content
       .replace(/[^a-zA-Z0-9]/g, "")
       .toLowerCase();
@@ -56,7 +54,6 @@ function App() {
       return;
     }
 
-    //  Check if the guess matches the Title OR the Content
     if (
       cleanGuess === cleanTitle ||
       cleanGuess === cleanContent ||
@@ -64,8 +61,19 @@ function App() {
       cleanContent.includes(cleanGuess)
     ) {
       setFeedback("Correct");
+
+      // Update Streaks
+      const newStreak = currentStreak + 1;
+      setCurrentStreak(newStreak);
+
+      // Update highest streak if current one is higher
+      if (newStreak > highestStreak) {
+        setHighestStreak(newStreak);
+      }
     } else {
       setFeedback("Incorrect");
+      // Reset current streak on a miss
+      setCurrentStreak(0);
     }
   };
 
@@ -100,6 +108,12 @@ function App() {
           <p>
             Card {currentIndex + 1} of {cards.length}
           </p>
+          <div className="streak-container">
+            <p>
+              Current Streak: {currentStreak} 🔥, Highest Streak:{" "}
+              {highestStreak} 🏆
+            </p>
+          </div>
         </div>
 
         <div className="card-grid">
