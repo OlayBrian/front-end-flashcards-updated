@@ -45,7 +45,8 @@ I added the master feature as a button, that's about it.
 
 Here's a walkthrough of implemented user stories:
 
-<img src="https://i.imgur.com/trMXOCk.gif" width="600" title="Video Walkthrough" alt="Video Walkthrough" />
+![Proj3 GIF](https://github.com/user-attachments/assets/dbbc4f03-0c28-4baa-a681-4ffd1e6ced40)
+
 GIF created with ...
 
 Mac screen record
