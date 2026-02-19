@@ -45,8 +45,7 @@ I added the master feature as a button, that's about it.
 
 Here's a walkthrough of implemented user stories:
 
-<img src='https://i.imgur.com/trMXOCk.gif' title='Video Walkthrough' width='' alt='Video Walkthrough' />
-
+<img src="https://i.imgur.com/trMXOCk.gif" width="600" title="Video Walkthrough" alt="Video Walkthrough" />
 GIF created with ...
 
 Mac screen record
